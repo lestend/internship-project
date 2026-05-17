@@ -1,0 +1,17 @@
+
+{
+  "name": "ksheera-sagara",
+  "version": "1.0.0",
+  "description": "Dairy Profit & Loss Calculator",
+  "main": "main.js",
+  "author": "You",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-packager . KsheeraSagara --platform=win32 --arch=x64 --out=dist --overwrite"
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-packager": "^17.1.1"
+  }
+}

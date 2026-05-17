@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ksheera-Sagara | Dairy Profit & Loss Calculator</title>
+    <meta name="description" content="Ksheera-Sagara helps dairy farmers track milk income, expenses, and per-cow profitability with clear financial dashboards and monthly reports.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- html2canvas -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas"></script>
+
+<!-- jsPDF -->
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">🐄</div>
+            <h1 class="brand-name">Milk<span>Dairy</span></h1>
+            <p class="brand-tagline">Dairy Profit Tracker</p>
+        </div>
+        <ul class="nav-links">
+            <li>
+                <a href="#" class="nav-link active" data-section="dashboard" id="nav-dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" class="nav-link" data-section="income" id="nav-income">
+                    <span class="nav-icon">🥛</span>
+                    <span class="nav-text">Income Log</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" class="nav-link" data-section="expenses" id="nav-expenses">
+                    <span class="nav-icon">💸</span>
+                    <span class="nav-text">Expense Log</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" class="nav-link" data-section="cow-analysis" id="nav-cow-analysis">
+                    <span class="nav-icon">🐮</span>
+                    <span class="nav-text">Cow Analysis</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" class="nav-link" data-section="analytics" id="nav-analytics">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-text">Analytics</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" class="nav-link" data-section="report" id="nav-report">
+                    <span class="nav-icon">📄</span>
+                    <span class="nav-text">Monthly Report</span>
+                </a>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <div class="month-selector">
+                <label for="global-month">Period</label>
+                <input type="month" id="global-month">
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="bottom-nav" id="bottom-nav">
+        <a href="#" class="bottom-nav-link active" data-section="dashboard">
+            <span class="nav-icon">📊</span><span>Dashboard</span>
+        </a>
+        <a href="#" class="bottom-nav-link" data-section="income">
+            <span class="nav-icon">🥛</span><span>Income</span>
+        </a>
+        <a href="#" class="bottom-nav-link" data-section="expenses">
+            <span class="nav-icon">💸</span><span>Expenses</span>
+        </a>
+        <a href="#" class="bottom-nav-link" data-section="cow-analysis">
+            <span class="nav-icon">🐮</span><span>Cows</span>
+        </a>
+        <a href="#" class="bottom-nav-link" data-section="analytics">
+            <span class="nav-icon">📈</span><span>Analytics</span>
+        </a>
+        <a href="#" class="bottom-nav-link" data-section="report">
+            <span class="nav-icon">📄</span><span>Report</span>
+        </a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+
+        <!-- ===== DASHBOARD ===== -->
+        <section class="page active" id="section-dashboard">
+            <header class="page-header">
+                <h2>Dashboard</h2>
+                <p class="page-subtitle" id="dashboard-period-label">Overview for April 2026</p>
+            </header>
+
+            <!-- Health Indicator -->
+            <div class="health-banner" id="health-banner">
+                <div class="health-indicator" id="health-indicator">
+                    <div class="health-pulse"></div>
+                    <span class="health-icon" id="health-icon">✅</span>
+                </div>
+                <div class="health-text">
+                    <h3 id="health-title">Financial Health: Profitable</h3>
+                    <p id="health-subtitle">You are making ₹0.00 profit per liter</p>
+                </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="summary-grid">
+                <div class="summary-card card-income">
+                    <div class="card-icon">🥛</div>
+                    <div class="card-info">
+                        <span class="card-label">Total Income</span>
+                        <span class="card-value" id="dash-total-income">₹0.00</span>
+                    </div>
+                    <div class="card-sub" id="dash-total-liters">0 liters sold</div>
+                </div>
+                <div class="summary-card card-expense">
+                    <div class="card-icon">💸</div>
+                    <div class="card-info">
+                        <span class="card-label">Total Expenses</span>
+                        <span class="card-value" id="dash-total-expenses">₹0.00</span>
+                    </div>
+                    <div class="card-sub" id="dash-expense-entries">0 entries</div>
+                </div>
+                <div class="summary-card card-profit">
+                    <div class="card-icon">💰</div>
+                    <div class="card-info">
+                        <span class="card-label">Net Profit</span>
+                        <span class="card-value" id="dash-net-profit">₹0.00</span>
+                    </div>
+                    <div class="card-sub" id="dash-profit-per-liter">₹0.00 per liter</div>
+                </div>
+                <div class="summary-card card-cows">
+                    <div class="card-icon">🐮</div>
+                    <div class="card-info">
+                        <span class="card-label">Active Cows</span>
+                        <span class="card-value" id="dash-cow-count">0</span>
+                    </div>
+                    <div class="card-sub" id="dash-top-cow">-</div>
+                </div>
+            </div>
+
+            <!-- Quick Charts -->
+            <div class="dashboard-charts">
+                <div class="chart-card">
+                    <h3>Expense Breakdown</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="dash-pie-chart"></canvas>
+                    </div>
+                    <p class="chart-empty-msg" id="dash-pie-empty">Add expenses to see breakdown</p>
+                </div>
+                <div class="chart-card">
+                    <h3>Daily Income vs Expense</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="dash-bar-chart"></canvas>
+                    </div>
+                    <p class="chart-empty-msg" id="dash-bar-empty">Add entries to see trends</p>
+                </div>
+            </div>
+
+            <!-- Cost Reduction Tips -->
+            <div class="tips-card" id="tips-card">
+                <h3>💡 Cost Reduction Suggestions</h3>
+                <ul id="tips-list">
+                    <li>Start entering your income and expenses to get personalized tips!</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ===== INCOME LOG ===== -->
+        <section class="page" id="section-income">
+            <header class="page-header">
+                <h2>Income Log</h2>
+                <p class="page-subtitle">Record your daily milk slip data</p>
+            </header>
+
+            <div class="form-card">
+                <h3>Add Milk Entry</h3>
+                <form id="income-form" class="entry-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="income-date">Date</label>
+                            <input type="date" id="income-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="income-cow">Cow Name / ID</label>
+                            <input type="text" id="income-cow" placeholder="e.g. Lakshmi" required list="cow-names-list">
+                            <datalist id="cow-names-list"></datalist>
+                        </div>
+                        <div class="form-group">
+                            <label for="income-shift">Shift</label>
+                            <select id="income-shift">
+                                <option value="Morning">Morning</option>
+                                <option value="Evening">Evening</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="income-liters">Liters</label>
+                            <input type="number" id="income-liters" step="0.1" min="0" placeholder="e.g. 5.5" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="income-fat">Fat %</label>
+                            <input type="number" id="income-fat" step="0.1" min="0" max="15" placeholder="e.g. 4.2" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="income-snf">SNF %</label>
+                            <input type="number" id="income-snf" step="0.1" min="0" max="15" placeholder="e.g. 8.5" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="income-rate">Rate / Liter (₹)</label>
+                            <input type="number" id="income-rate" step="0.01" min="0" placeholder="e.g. 35.00" required>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="income-submit-btn">
+                            <span>+ Add Entry</span>
+                        </button>
+                        <button type="button" class="btn btn-ghost" id="income-cancel-btn" style="display:none;">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="table-card">
+                <div class="table-header">
+                    <h3>Milk Entries</h3>
+                    <span class="record-count" id="income-count">0 records</span>
+                </div>
+                <div class="table-responsive">
+                    <table id="income-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Cow</th>
+                                <th>Shift</th>
+                                <th>Liters</th>
+                                <th>Fat%</th>
+                                <th>SNF%</th>
+                                <th>Rate</th>
+                                <th>Amount</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="income-tbody"></tbody>
+                    </table>
+                </div>
+                <p class="table-empty-msg" id="income-empty-msg">No milk entries yet. Add your first entry above!</p>
+            </div>
+        </section>
+
+        <!-- ===== EXPENSE LOG ===== -->
+        <section class="page" id="section-expenses">
+            <header class="page-header">
+                <h2>Expense Log</h2>
+                <p class="page-subtitle">Track all your dairy expenses</p>
+            </header>
+
+            <div class="form-card">
+                <h3>Add Expense</h3>
+                <form id="expense-form" class="entry-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="expense-date">Date</label>
+                            <input type="date" id="expense-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="expense-category">Category</label>
+                            <select id="expense-category" required>
+                                <option value="">Select category</option>
+                                <option value="Fodder">🌾 Fodder</option>
+                                <option value="Medical">💊 Medical</option>
+                                <option value="Labor">👷 Labor</option>
+                                <option value="Electricity">⚡ Electricity</option>
+                                <option value="Other">📦 Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="expense-cow">Cow (optional)</label>
+                            <input type="text" id="expense-cow" placeholder="Leave blank for general" list="cow-names-list-exp">
+                            <datalist id="cow-names-list-exp"></datalist>
+                        </div>
+                        <div class="form-group">
+                            <label for="expense-amount">Amount (₹)</label>
+                            <input type="number" id="expense-amount" step="0.01" min="0" placeholder="e.g. 1500" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="expense-notes">Notes</label>
+                            <input type="text" id="expense-notes" placeholder="e.g. 2 bags cattle feed">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="expense-submit-btn">
+                            <span>+ Add Expense</span>
+                        </button>
+                        <button type="button" class="btn btn-ghost" id="expense-cancel-btn" style="display:none;">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Category Quick Stats -->
+            <div class="category-stats" id="category-stats">
+                <div class="cat-stat" data-cat="Fodder">
+                    <span class="cat-icon">🌾</span>
+                    <span class="cat-name">Fodder</span>
+                    <span class="cat-amount" id="cat-fodder">₹0</span>
+                </div>
+                <div class="cat-stat" data-cat="Medical">
+                    <span class="cat-icon">💊</span>
+                    <span class="cat-name">Medical</span>
+                    <span class="cat-amount" id="cat-medical">₹0</span>
+                </div>
+                <div class="cat-stat" data-cat="Labor">
+                    <span class="cat-icon">👷</span>
+                    <span class="cat-name">Labor</span>
+                    <span class="cat-amount" id="cat-labor">₹0</span>
+                </div>
+                <div class="cat-stat" data-cat="Electricity">
+                    <span class="cat-icon">⚡</span>
+                    <span class="cat-name">Electricity</span>
+                    <span class="cat-amount" id="cat-electricity">₹0</span>
+                </div>
+                <div class="cat-stat" data-cat="Other">
+                    <span class="cat-icon">📦</span>
+                    <span class="cat-name">Other</span>
+                    <span class="cat-amount" id="cat-other">₹0</span>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <div class="table-header">
+                    <h3>Expense Entries</h3>
+                    <span class="record-count" id="expense-count">0 records</span>
+                </div>
+                <div class="table-responsive">
+                    <table id="expense-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Category</th>
+                                <th>Cow</th>
+                                <th>Amount</th>
+                                <th>Notes</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expense-tbody"></tbody>
+                    </table>
+                </div>
+                <p class="table-empty-msg" id="expense-empty-msg">No expense entries yet. Add your first expense above!</p>
+            </div>
+        </section>
+
+        <!-- ===== COW ANALYSIS ===== -->
+        <section class="page" id="section-cow-analysis">
+            <header class="page-header">
+                <h2>Cow-wise Analysis</h2>
+                <p class="page-subtitle">Find your most profitable cow</p>
+            </header>
+
+            <div class="cow-cards-grid" id="cow-cards-grid">
+                <div class="empty-state" id="cow-empty-state">
+                    <div class="empty-icon">🐮</div>
+                    <h3>No Cows Yet</h3>
+                    <p>Start by adding milk entries with cow names in the Income Log.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ANALYTICS ===== -->
+        <section class="page" id="section-analytics">
+            <header class="page-header">
+                <h2>Analytics</h2>
+                <p class="page-subtitle">Visualize your dairy finances</p>
+            </header>
+
+            <div class="analytics-grid">
+                <div class="chart-card large">
+                    <h3>Expense Distribution</h3>
+                    <div class="chart-wrapper-lg">
+                        <canvas id="analytics-pie-chart"></canvas>
+                    </div>
+                    <p class="chart-empty-msg" id="analytics-pie-empty">Add expenses to see distribution</p>
+                </div>
+                <div class="chart-card large">
+                    <h3>Income vs Expense (Monthly Trend)</h3>
+                    <div class="chart-wrapper-lg">
+                        <canvas id="analytics-bar-chart"></canvas>
+                    </div>
+                    <p class="chart-empty-msg" id="analytics-bar-empty">Add entries to see trends</p>
+                </div>
+                <div class="chart-card large">
+                    <h3>Profit Trend (Daily)</h3>
+                    <div class="chart-wrapper-lg">
+                        <canvas id="analytics-line-chart"></canvas>
+                    </div>
+                    <p class="chart-empty-msg" id="analytics-line-empty">Add entries to see profit trend</p>
+                </div>
+                <div class="chart-card large">
+                    <h3>Cow-wise Income Comparison</h3>
+                    <div class="chart-wrapper-lg">
+                        <canvas id="analytics-cow-chart"></canvas>
+                    </div>
+                    <p class="chart-empty-msg" id="analytics-cow-empty">Add cow entries to compare</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== MONTHLY REPORT ===== -->
+        <section class="page" id="section-report">
+            <header class="page-header">
+                <h2>Monthly Financial Report</h2>
+                <p class="page-subtitle">Generate and export your monthly summary</p>
+            </header>
+
+            <div class="report-actions">
+                <button class="btn btn-primary" id="export-pdf-btn">📄 Export as PDF</button>
+                <button class="btn btn-secondary" id="export-image-btn">🖼️ Export as Image</button>
+            </div>
+
+            <div class="report-container" id="report-container">
+                <div class="report-sheet" id="report-sheet">
+                    <div class="report-header-section">
+                        <div class="report-logo">🐄</div>
+                        <h2>Ksheera-Sagara</h2>
+                        <h3>Monthly Financial Summary</h3>
+                        <p id="report-period">April 2026</p>
+                    </div>
+
+                    <div class="report-health" id="report-health">
+                        <span class="report-health-badge profit">✅ PROFITABLE</span>
+                    </div>
+
+                    <div class="report-summary-grid">
+                        <div class="report-stat">
+                            <span class="report-stat-label">Total Income</span>
+                            <span class="report-stat-value" id="report-income">₹0.00</span>
+                        </div>
+                        <div class="report-stat">
+                            <span class="report-stat-label">Total Expenses</span>
+                            <span class="report-stat-value" id="report-expenses">₹0.00</span>
+                        </div>
+                        <div class="report-stat highlight">
+                            <span class="report-stat-label">Net Profit / Loss</span>
+                            <span class="report-stat-value" id="report-profit">₹0.00</span>
+                        </div>
+                        <div class="report-stat">
+                            <span class="report-stat-label">Total Liters Sold</span>
+                            <span class="report-stat-value" id="report-liters">0</span>
+                        </div>
+                        <div class="report-stat">
+                            <span class="report-stat-label">Avg. Fat %</span>
+                            <span class="report-stat-value" id="report-avg-fat">0.0</span>
+                        </div>
+                        <div class="report-stat">
+                            <span class="report-stat-label">Profit per Liter</span>
+                            <span class="report-stat-value" id="report-ppl">₹0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="report-expense-breakdown">
+                        <h4>Expense Breakdown</h4>
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Amount</th>
+                                    <th>% of Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="report-expense-tbody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="report-cow-section">
+                        <h4>Cow-wise Performance</h4>
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>Cow</th>
+                                    <th>Liters</th>
+                                    <th>Income</th>
+                                    <th>Expenses</th>
+                                    <th>Profit</th>
+                                </tr>
+                            </thead>
+                            <tbody id="report-cow-tbody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="report-footer">
+                        <p>Generated by Ksheera-Sagara | <span id="report-gen-date"></span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Edit Modal -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" id="edit-modal">
+            <div class="modal-header">
+                <h3 id="modal-title">Edit Entry</h3>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" id="modal-cancel-btn">Cancel</button>
+                <button class="btn btn-primary" id="modal-save-btn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+    
+</body>
+</html>
